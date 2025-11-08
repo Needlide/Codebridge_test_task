@@ -8,7 +8,6 @@
         #searchInput
         [value]="store.filter.query()"
         (input)="store.updateQuery(searchInput.value)"
-        placeholder="e.g., SpaceX Starship"
       />
     </mat-form-field>
     <p>Results: {{ store.totalCount() }}</p>
