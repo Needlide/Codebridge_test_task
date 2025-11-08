@@ -36,6 +36,7 @@ export const SpaceflightStore = signalStore(
 
   withMethods((store) => ({
     updateQuery(query: string): void {
+      console.log('query updated');
       patchState(store, { filter: { query }, currentPage: 1 });
     },
     goToPage(page: number): void {
@@ -46,8 +47,7 @@ export const SpaceflightStore = signalStore(
   withMethods((store, http = inject(HttpClient)) => ({
     loadArticles: rxMethod<void>(
       pipe(
-        debounceTime(300),
-        distinctUntilChanged(),
+        debounceTime(700),
         tap(() => patchState(store, { loading: true })),
         switchMap(() => {
           const query = store.filter.query();

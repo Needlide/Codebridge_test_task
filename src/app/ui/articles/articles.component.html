@@ -1,0 +1,54 @@
+<div class="container">
+  <div class="header">
+    <mat-form-field class="search-input">
+      <mat-label>Filter by keywords</mat-label>
+      <mat-icon matSuffix>search</mat-icon>
+      <input
+        matInput
+        #searchInput
+        [value]="store.filter.query()"
+        (input)="store.updateQuery(searchInput.value)"
+        placeholder="e.g., SpaceX Starship"
+      />
+    </mat-form-field>
+    <p>Results: {{ store.totalCount() }}</p>
+  </div>
+  <div class="articles">
+    @if (store.loading()) {
+    <p>Loading...</p>
+    } @else if (store.error()) {
+    <p>{{ store.error() }}</p>
+    } @else { @for (article of store.articles(); track article.id) {
+    <mat-card class="article">
+      <img [src]="article.image_url" [alt]="article.title" />
+      <div>
+        <p>{{ article.published_at | date }}</p>
+        <strong
+          [innerHTML]="article.title | highlight : searchKeywords()"
+        ></strong>
+        <p
+          [innerHTML]="article.summary | highlightTruncate : searchKeywords()"
+        ></p>
+        <a [routerLink]="['/articles', article.id]">Read more -></a>
+      </div>
+    </mat-card>
+    } }
+  </div>
+  <div>
+    <button
+      mat-button
+      [disabled]="store.currentPage() <= 1"
+      (click)="store.goToPage(store.currentPage() - 1)"
+    >
+      Previous
+    </button>
+    <span> Page {{ store.currentPage() }} of {{ store.totalPages() }} </span>
+    <button
+      mat-button
+      [disabled]="store.currentPage() >= store.totalPages()"
+      (click)="store.goToPage(store.currentPage() + 1)"
+    >
+      Next
+    </button>
+  </div>
+</div>

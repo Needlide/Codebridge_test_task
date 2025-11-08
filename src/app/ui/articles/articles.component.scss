@@ -1,0 +1,25 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid rgba($color: #000000, $alpha: 0.2);
+}
+
+.search-input {
+  width: 40rem;
+}
+
+.articles {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  margin-top: 2rem;
+  gap: 2rem;
+}
+
+.article {
+  padding: 0.6rem;
+  background-color: #fff;
+}
+
+.article img {
+  width: 100%;
+}

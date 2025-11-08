@@ -1,0 +1,11 @@
+<div class="container">
+  <div class="hero-image">
+    <img [src]="article()?.image_url" [alt]="article()?.title" />
+  </div>
+  <div class="content">
+    <h2>{{ article()?.title }}</h2>
+    <p>{{ article()?.summary }}</p>
+
+    <a href="/articles" class="back-link"><- Back to homepage</a>
+  </div>
+</div>
